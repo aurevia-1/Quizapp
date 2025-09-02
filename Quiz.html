@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Quiz App — Assignment</title>
+  <style>
+    :root{--bg:#0f172a;--card:#0b1220;--muted:#9aa8bf;--text:#e6eef7;--accent:#38bdf8;--good:#16a34a;--bad:#ef4444}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial;background:linear-gradient(180deg,#071028,#0f172a);color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+    .app{width:min(820px,100%);background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,.04)}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .title{font-weight:700;letter-spacing:.2px}
+    .meta{display:flex;gap:8px;align-items:center}
+    .chip{background:rgba(255,255,255,.04);padding:6px 8px;border-radius:999px;font-size:13px;color:var(--muted)}
+    .timer{background:var(--accent);color:#042028;padding:6px 8px;border-radius:8px;font-weight:700}
+    main{display:grid;gap:12px}
+    .question-card{background:rgba(255,255,255,.02);padding:16px;border-radius:10px;border:1px solid rgba(255,255,255,.03)}
+    .question{font-size:18px;margin:0 0 12px}
+    .options{display:grid;gap:8px}
+    .option{background:transparent;border:1px solid rgba(255,255,255,.06);padding:10px 12px;border-radius:8px;text-align:left;cursor:pointer}
+    .option:hover{transform:translateY(-2px)}
+    .option.selected{outline:2px solid rgba(56,189,248,.45);background:rgba(56,189,248,.05)}
+    .option.auto{opacity:.9}
+    .option.correct{background:rgba(22,163,74,.12);border-color:rgba(22,163,74,.35)}
+    .option.wrong{background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.25)}
+    .controls{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:12px}
+    .btn{padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02);cursor:pointer}
+    .btn.primary{background:linear-gradient(180deg,#34d399,#10b981);border:none;color:#052014;font-weight:700}
+    .btn.ghost{background:transparent}
+    .muted{color:var(--muted)}
+    .result{padding:18px;text-align:center}
+    .big{font-size:36px;font-weight:800}
+    .review{margin-top:12px;text-align:left}
+    .hidden{display:none}
+    footer{margin-top:8px;text-align:center;color:var(--muted);font-size:13px}
+    @media (max-width:520px){.question{font-size:16px}}
+  </style>
+</head>
+<body>
+  <div class="app" role="application" aria-label="Quiz app">
+    <header>
+      <div class="title">Quiz Assignment</div>
+      <div class="meta">
+        <div class="chip">Q <span id="qIndex">1</span>/<span id="qTotal">7</span></div>
+        <div id="timeDisplay" class="chip timer">00:60</div>
+      </div>
+    </header>
+
+    <main>
+      <section id="quizScreen" class="question-card">
+        <div id="questionText" class="question">Loading...</div>
+        <div id="optionsContainer" class="options" role="radiogroup" aria-label="Options"></div>
+
+        <div class="controls">
+          <div>
+            <button id="prevBtn" class="btn ghost">⟵ Prev</button>
+            <button id="nextBtn" class="btn ghost">Next ⟶</button>
+          </div>
+          <div>
+            <button id="submitBtn" class="btn primary">Submit Quiz</button>
+          </div>
+        </div>
+        <div class="muted" style="margin-top:8px">Note: each question has 60s. If time runs out, system auto-selects a random option (0 marks for that pick). You cannot submit until all questions have an answer (auto-filled or chosen).</div>
+      </section>
+
+      <section id="resultScreen" class="question-card hidden" aria-live="polite">
+        <div class="result">
+          <div class="big" id="scoreText">0</div>
+          <div class="muted" id="scoreDetail">You scored 0 out of 14</div>
+          <div style="margin-top:12px">
+            <button id="restartBtn" class="btn primary">Retry Quiz</button>
+          </div>
+          <div class="review hidden" id="reviewList"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>Assignment quiz — good luck!</footer>
+  </div>
+
+
+
+  <script src="Quiz.js"></script>
+</body>
+</html>
